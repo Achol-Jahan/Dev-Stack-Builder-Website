@@ -53,7 +53,21 @@ const Technologies = ({technologiesPromise}: TechnologiesProps) => {
             <h3 className='text-[#0F172A] font-extrabold text-[36px] '>Explore the <span className='bg-linear-to-r from-[#EC4899] to-[#8B5CF6] bg-clip-text text-transparent'>Technologies</span></h3>
             <p className='text-[16px] mb-10'>Pick one technology per category to build your ideal stack.</p>
             
-                   
+            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_300px] gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {technologies.map((technology) => (
+                    <TechnologyCard
+                        key={technology.id}
+                        technology={technology}
+                        isAdded={selectedTechnologies.some(
+                                (item) => item.id === technology.id
+                            )}
+                        onAdd={handleStack}
+                    />
+                ))}
+            </div>
+            
+            </div>      
 
         </div>
     );
