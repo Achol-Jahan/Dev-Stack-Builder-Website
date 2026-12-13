@@ -66,7 +66,70 @@ const Technologies = ({technologiesPromise}: TechnologiesProps) => {
                     />
                 ))}
             </div>
-            
+            <aside className="border border-gray-200 rounded-xl p-5 h-fit">
+                    <div className="flex-col justify-between items-center gap-2">
+                        <h3 className="text-xl font-bold text-[#0F172A]">
+                            Your Stack
+                        </h3>
+                        <p className="text-sm text-[#64748B] mt-1">
+                            {selectedTechnologies.length === 0
+                                ?'No technologies selected yet'
+                                : `${selectedTechnologies.length} ${selectedTechnologies.length === 1 ? 'technology' : 'technologies'} selected`}
+                        </p>
+                       
+                    </div>
+
+                    <hr className="my-4 border-gray-200" />
+
+                    {selectedTechnologies.length === 0 ? (
+                        <div className="text-center py-8 border border-dotted border-gray-200">
+                            <p className=" text-[#94A3B8] ">
+                                Your stack is empty.
+                            </p>
+                        </div>
+                    ) : (
+                        <div className="flex flex-col gap-3">
+                            {selectedTechnologies.map((technology) => (
+                                <div
+                                    key={technology.id}
+                                    className="flex items-center justify-between gap-3 border border-gray-200 rounded-lg p-3"
+                                >
+                                    <div className="flex items-center gap-3 min-w-0">
+                                        <img
+                                            src={technology.icon}
+                                            alt={technology.name}
+                                            className="w-9 h-9 object-contain"
+                                        />
+
+                                        <div className="min-w-0">
+                                            <h4 className="font-semibold text-sm text-[#0F172A] truncate">
+                                                {technology.name}
+                                            </h4>
+                                            <p className="text-xs text-[#64748B]">
+                                                {technology.category}
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <button
+                                        onClick={() => handleRemove(technology.id)}
+                                        className="text-gray-400 hover:text-red-500 cursor-pointer"
+                                        aria-label={`Remove ${technology.name}`}
+                                    >
+                                        ✕
+                                    </button>
+                                </div>
+                            ))}
+
+                            <button
+                                onClick={handleRemoveAll}
+                                className="w-full mt-2 py-2 rounded-lg border border-[#ED8C85] text-sm font-semibold text-[#D82C20] hover:bg-gray-100 transition cursor-pointer"
+                            >
+                                Remove All
+                            </button>
+                        </div>
+                    )}
+                </aside>
             </div>      
 
         </div>
